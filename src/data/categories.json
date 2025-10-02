@@ -1,0 +1,26 @@
+[
+    {
+        "id": "fotografia",
+        "title": "Fotografia",
+        "description": "Coleção de trabalhos fotográficos diversos",
+        "count": 15
+    },
+    {
+        "id": "retratos",
+        "title": "Retratos",
+        "description": "Série dedicada à captura da essência humana",
+        "count": 8
+    },
+    {
+        "id": "paisagens",
+        "title": "Paisagens",
+        "description": "Explorando a beleza natural do mundo",
+        "count": 12
+    },
+    {
+        "id": "arquitetura",
+        "title": "Arquitetura",
+        "description": "Perspectivas únicas de estruturas urbanas",
+        "count": 10
+    }
+]

@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --font-inter: 'Inter', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-inter);
+    line-height: 1.4;
+    color: #000000;
+    background-color: #f3f4f6;
+}
+
+/* Estilos customizados para scroll suave */
+.smooth-scroll {
+    scroll-behavior: smooth;
+}
+
+/* Placeholder para imagens enquanto carregam */
+.image-placeholder {
+    background: linear-gradient(45deg, #f3f4f6 25%, transparent 25%),
+        linear-gradient(-45deg, #f3f4f6 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3f4f6 75%),
+        linear-gradient(-45deg, transparent 75%, #f3f4f6 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Tema escuro */
+.dark {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.dark nav {
+    background-color: #000000;
+}
+
+.dark body {
+    background-color: #000000;
+}
+
+/* Navbar integrada sem separação */
+nav {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Ajustes para o header mais compacto */
+@media (max-width: 768px) {
+    .grid-cols-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.5rem;
+    }
 }

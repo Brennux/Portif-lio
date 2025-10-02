@@ -1,36 +1,138 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Minimalista
 
-## Getting Started
+Um portfólio minimalista e elegante construído com Next.js 15, TypeScript e Tailwind CSS, inspirado no design clean e moderno.
 
-First, run the development server:
+## ✨ Características
+
+- **Design Minimalista**: Layout clean com paleta de cores neutra (preto, branco, cinza)
+- **Responsivo**: Adaptado para todos os dispositivos
+- **Animações Suaves**: Transições elegantes com Framer Motion
+- **Navegação Intuitiva**: Menu fixo com navegação suave
+- **Estrutura Organizada**: Fácil personalização através de arquivos JSON
+
+## 🚀 Páginas Incluídas
+
+- **Home**: Apresentação minimalista com destaque visual
+- **Work**: Lista de projetos principais com cards interativos  
+- **Archive**: Índice de categorias organizadas
+- **About**: Biografia com foto pessoal e informações de contato
+- **Contact**: Formulário funcional para contato
+
+## 🛠️ Tecnologias
+
+- [Next.js 15](https://nextjs.org/) - React Framework com App Router
+- [TypeScript](https://www.typescriptlang.org/) - Type Safety
+- [Tailwind CSS v4](https://tailwindcss.com/) - Styling
+- [Framer Motion](https://www.framer.com/motion/) - Animações
+- [Inter Font](https://fonts.google.com/specimen/Inter) - Tipografia
+
+## 📦 Instalação e Uso
 
 ```bash
+# Instalar dependências
+npm install
+
+# Executar em desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build para produção
+npm run build
+
+# Executar build de produção
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000) no seu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Personalização
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Informações Pessoais
+Edite `src/data/personal.json`:
+```json
+{
+  "name": "Seu Nome",
+  "title": "Seu Título",
+  "bio": "Sua biografia...",
+  "email": "seu@email.com",
+  "social": {
+    "instagram": "https://instagram.com/seuusuario",
+    "behance": "https://behance.net/seuusuario"
+  }
+}
+```
 
-## Learn More
+### 2. Projetos
+Adicione seus projetos em `src/data/projects.json`:
+```json
+{
+  "id": "projeto-id",
+  "title": "Nome do Projeto", 
+  "description": "Descrição...",
+  "category": "categoria",
+  "featured": true,
+  "coverImage": "/images/projects/projeto/cover.jpg",
+  "images": ["array", "de", "imagens"],
+  "year": "2024"
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Categorias
+Configure categorias em `src/data/categories.json` para a página Archive.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Imagens
+Organize suas imagens em `public/images/`:
+```
+public/images/
+├── hero-image.jpg
+├── about-photo.jpg  
+└── projects/
+    ├── projeto1/
+    │   ├── cover.jpg
+    │   └── 1.jpg
+    └── projeto2/
+        └── ...
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎯 Estrutura do Projeto
 
-## Deploy on Vercel
+```
+src/
+├── app/                    # App Router do Next.js
+│   ├── work/              # Página de trabalhos
+│   ├── archive/           # Arquivo/categorias
+│   ├── about/             # Sobre você
+│   └── contact/           # Contato
+├── components/            # Componentes reutilizáveis
+│   ├── Navbar.tsx
+│   ├── Footer.tsx
+│   ├── ProjectCard.tsx
+│   └── Gallery.tsx
+└── data/                  # Dados JSON
+    ├── personal.json      # Informações pessoais
+    ├── projects.json      # Lista de projetos
+    └── categories.json    # Categorias do arquivo
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📝 To-Do
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Adicionar suas imagens reais
+- [ ] Personalizar informações nos arquivos JSON
+- [ ] Integrar formulário de contato com serviço de email
+- [ ] Otimizar imagens para web
+- [ ] Configurar domínio customizado
+- [ ] Adicionar Google Analytics (opcional)
+
+## 🚀 Deploy
+
+### Vercel (Recomendado)
+1. Conecte seu repositório no [Vercel](https://vercel.com)
+2. Deploy automático a cada push na branch main
+
+### Netlify
+1. Conecte seu repositório no [Netlify](https://netlify.com)
+2. Configure build command: `npm run build`
+3. Publish directory: `.next`
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.

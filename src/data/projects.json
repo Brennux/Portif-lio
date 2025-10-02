@@ -1,0 +1,47 @@
+[
+    {
+        "id": "projeto-urbano",
+        "title": "Fotografia Urbana",
+        "description": "Explorando a arquitetura e vida urbana através de perspectivas únicas",
+        "category": "fotografia",
+        "featured": true,
+        "coverImage": "/images/projects/urbano/cover.jpg",
+        "images": [
+            "/images/projects/urbano/1.jpg",
+            "/images/projects/urbano/2.jpg",
+            "/images/projects/urbano/3.jpg",
+            "/images/projects/urbano/4.jpg"
+        ],
+        "year": "2024"
+    },
+    {
+        "id": "retratos-minimalistas",
+        "title": "Retratos Minimalistas",
+        "description": "Série de retratos com foco na simplicidade e expressão humana",
+        "category": "retratos",
+        "featured": true,
+        "coverImage": "/images/projects/retratos/cover.jpg",
+        "images": [
+            "/images/projects/retratos/1.jpg",
+            "/images/projects/retratos/2.jpg",
+            "/images/projects/retratos/3.jpg"
+        ],
+        "year": "2024"
+    },
+    {
+        "id": "paisagens-naturais",
+        "title": "Paisagens Naturais",
+        "description": "Capturando a essência da natureza em sua forma mais pura",
+        "category": "paisagens",
+        "featured": false,
+        "coverImage": "/images/projects/paisagens/cover.jpg",
+        "images": [
+            "/images/projects/paisagens/1.jpg",
+            "/images/projects/paisagens/2.jpg",
+            "/images/projects/paisagens/3.jpg",
+            "/images/projects/paisagens/4.jpg",
+            "/images/projects/paisagens/5.jpg"
+        ],
+        "year": "2023"
+    }
+]

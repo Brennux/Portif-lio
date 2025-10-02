@@ -1,103 +1,98 @@
-import Image from "next/image";
+
+'use client';
+
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+import Image from 'next/image';
+import personalData from '@/data/personal.json';
+import PageTransition from '@/components/PageTransition';
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <PageTransition>
+      <div className="min-h-screen bg-gray-100 relative overflow-hidden">
+        {/* Botão W. no canto direito */}
+        <div className="fixed right-6 top-1/2 -translate-y-1/2 z-40">
+          <Link
+            href="/work"
+            className="bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <span className="text-lg font-medium">W.</span>
+          </Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+
+        {/* Foto de Perfil */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="absolute top-[20vh] left-1/2 -translate-x-1/2"
+          style={{
+            filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.15))'
+          }}
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          <div className="w-70 h-90 bg-white p-4 shadow-2xl">
+            <div className="w-full h-full relative overflow-hidden">
+              <Image
+                src="/images/perfil.jpeg"
+                alt={personalData.name}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 320px"
+                priority
+              />
+              {/* Degradê sutil nas bordas */}
+              <div className="absolute inset-0 pointer-events-none">
+                {/* Degradê superior */}
+                <div className="absolute top-0 left-0 right-0 h-12 bg-gradient-to-b from-black/10 to-transparent"></div>
+                {/* Degradê inferior */}
+                <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/15 to-transparent"></div>
+                {/* Degradê lateral esquerdo */}
+                <div className="absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r from-black/8 to-transparent"></div>
+                {/* Degradê lateral direito */}
+                <div className="absolute top-0 bottom-0 right-0 w-8 bg-gradient-to-l from-black/8 to-transparent"></div>
+                {/* Vinheta sutil geral */}
+                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/5"></div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Nome */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="absolute left-[1.39vw] right-[1.39vw] bottom-[5vh] font-light text-center leading-[0.9] overflow-hidden will-change-transform"
+          style={{
+            fontFamily: 'Times, "Times New Roman", Georgia, serif',
+            fontSize: '12vw',
+            letterSpacing: '-0.2vw',
+            fontWeight: '300'
+          }}
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          {(() => {
+            const nameParts = personalData.name.split('  ');
+            return (
+              <span className="flex justify-center items-center space-x-4">
+                <span>{nameParts[0]}</span>
+                {nameParts.length > 1 && (
+                  <span className="font-extralight">{nameParts.slice(1).join(' ')}</span>
+                )}
+              </span>
+            );
+          })()}
+        </motion.h1>
+
+        {/* Indicador de scroll (opcional) */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1.2 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
         >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        </motion.div>
+      </div>
+    </PageTransition>
   );
 }
